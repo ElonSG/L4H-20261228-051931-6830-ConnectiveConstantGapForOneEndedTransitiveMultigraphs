@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-051931-6830-ConnectiveConstantGapForOneEndedTransitiveMultigraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "648f364c35c625a2b5f7c4e0d2a4f3b09a10ecad9db17e0f0fb04197bc12448b",
+      "source": {
+        "revision": "cbcac08e2b8e842f477d143083d2687f28e9135e",
+        "path": "README.md",
+        "sha256": "1226241a463edf59bdb82fdacd90d554f6c099a3fb08334d1acdd9fa61f91b54",
+        "authors": [
+          "Yitzchak Shmalo"
+        ],
+        "locator": "Section 6, page 4, item 2 on the second bound for one-ended graphs",
+        "prior_credit": "Grimmett and Li ask about the smaller bound. Shmalo studies simple cubic graphs and gives spanning-tree estimates, then asks the present question after treating graphs with several ends."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every infinite connected one-ended vertex-transitive loopless multigraph of finite degree $d\\ge3$, does its connective constant satisfy $\\mu\\ne\\sqrt{d-1}\\ \\Longrightarrow\\ \\mu\\ge (1+\\sqrt{4d-7})/2$?",
+          "title": "A gap in connective constants of one-ended transitive multigraphs",
+          "value": "This tests whether the possible growth rates of self-avoiding walks have a gap even without a finite cut separating two infinite regions."
+        },
+        "zh": {
+          "statement": "对每个有限度数为 $d\\ge3$ 的无限、连通、单端、顶点传递且无自环的多重图，其连接常数是否满足 $\\mu\\ne\\sqrt{d-1}\\ \\Longrightarrow\\ \\mu\\ge (1+\\sqrt{4d-7})/2$？",
+          "title": "单端顶点传递多重图的连接常数是否存在间隙？",
+          "value": "这可以检验当有限边割无法隔开两个无限区域时，自避游走的可能增长率之间是否仍有间隙。"
+        }
+      }
+    }
+  }
 }
