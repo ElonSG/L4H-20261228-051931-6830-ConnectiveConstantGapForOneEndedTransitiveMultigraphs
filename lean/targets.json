@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "648f364c35c625a2b5f7c4e0d2a4f3b09a10ecad9db17e0f0fb04197bc12448b",
-      "source": {
-        "revision": "cbcac08e2b8e842f477d143083d2687f28e9135e",
-        "path": "README.md",
-        "sha256": "1226241a463edf59bdb82fdacd90d554f6c099a3fb08334d1acdd9fa61f91b54",
-        "authors": [
-          "Yitzchak Shmalo"
-        ],
-        "locator": "Section 6, page 4, item 2 on the second bound for one-ended graphs",
-        "prior_credit": "Grimmett and Li ask about the smaller bound. Shmalo studies simple cubic graphs and gives spanning-tree estimates, then asks the present question after treating graphs with several ends."
-      },
       "reading": {
         "en": {
           "statement": "For every infinite connected one-ended vertex-transitive loopless multigraph of finite degree $d\\ge3$, does its connective constant satisfy $\\mu\\ne\\sqrt{d-1}\\ \\Longrightarrow\\ \\mu\\ge (1+\\sqrt{4d-7})/2$?",
@@ -35,7 +23,43 @@
           "title": "单端顶点传递多重图的连接常数是否存在间隙？",
           "value": "这可以检验当有限边割无法隔开两个无限区域时，自避游走的可能增长率之间是否仍有间隙。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The alternating double ray and the parallel-rung ladder each admit a finite cut with two infinite sides and fail the one-end condition. Disconnected pairings fail the nonempty-cut condition. A single step has exactly the degree many choices even with multiplicities. Returning immediately is forbidden even by a different parallel edge.",
+        "correspondence": {
+          "conclusion": "A word records the outgoing edge at each step. Starting at zero the recurrence forces a unique vertex sequence, and injectivity excludes every repeated vertex. Conversely each walk gives one word, with distinct parallel choices distinguished. The word subtype is finite. The target compares the growth rate with the positive threshold of Theorem 1.1 under exactly the exceptional-value exclusion.",
+          "correspondence": "Transitivity makes counts independent of the root. Splitting a walk into a prefix and suffix bounds its count by the product of the counts at the two lengths, since ignoring intersections between pieces can only increase the number. All counts are positive by shortest paths to arbitrarily distant vertices. Fekete applied to their logarithms identifies the limit of the positive length roots with their infimum, the same formula used in the cubic paper. The use of the successor index omits the undefined zeroth root and no positive length.",
+          "definitions": "A vertex has d labelled edge ends. The involution pairs each with exactly one end at a different vertex. The cut contains precisely the ends on the chosen side whose partners lie outside, one per crossing edge. Connectivity means every nontrivial cut is nonempty. A finite edge boundary cannot have two infinite sides. Removing finitely many edges from a connected graph produces only finitely many components. Hence two infinite sides would produce two infinite components. Conversely an infinite component separated from another by a finite deletion has a finite boundary and infinite complement.",
+          "hypotheses": "Every connected graph of finite degree is a countable union of finite balls, so an infinite one can be numbered by the naturals with the chosen root numbered zero. Choose arbitrary local edge labels. Conversely any allowed pairing gives such a graph. A vertex permutation and local permutations preserve all multiplicities, so the permutation lifts to an edge bijection by independently matching the edges between each unordered pair of vertices. There is no requirement that automorphisms preserve the local labels.",
+          "reviewer": "site-review-dP3vCH-Ti9_2OP-P7IT8MCX2MQ34SJEpuE-X4QDf_Ik",
+          "scope": "One end only. The multiple-end theorem supplies the numerical threshold and does not establish this case. No restriction to simple, planar, amenable or Cayley graphs.",
+          "source_statement": "Item 2 stands on the global domain fixed in the paragraph immediately before Theorem 1.1. Only item 1 raises the lower limit on degree. Item 2 refers to the threshold in the theorem and excludes a value of the growth rate, irrespective of the graph realizing it."
+        },
+        "dependencies": "Mathlib provides finite function types, involutions, permutations, cardinalities, real powers, square roots and infima. The graph and walk conditions are explicit.",
+        "domains": "Countably infinite vertices, finite degree at least three, finite words and real growth. Roots use real powers with reciprocal positive integer exponent.",
+        "evidence": {
+          "audit_sha256": "c9d7573542c21b2e2f0268d8e35f15bf90311d18f62bfabe167f0ccf0c274ab7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6532839dd5ac76aa32b513016b495cf7583cf33eae7abe439a380c4d1185899"
+        },
+        "nonvacuity": "The square lattice is one-ended since the exterior of a sufficiently large box is connected and untouched by any fixed finite deletion. It has degree four, no loops and translation symmetry. The east and north words alone give growth at least two, strictly above the exceptional square root of three. Replacing every edge by three parallel copies gives degree twelve and preserves the number of ends.",
+        "preparer": "site-publication-cbcac08e2b8e842f477d143083d2687f28e9135e",
+        "reviewer": "site-review-dP3vCH-Ti9_2OP-P7IT8MCX2MQ34SJEpuE-X4QDf_Ik",
+        "source_sha256": "1226241a463edf59bdb82fdacd90d554f6c099a3fb08334d1acdd9fa61f91b54",
+        "target_digest": "648f364c35c625a2b5f7c4e0d2a4f3b09a10ecad9db17e0f0fb04197bc12448b"
+      },
+      "source": {
+        "authors": [
+          "Yitzchak Shmalo"
+        ],
+        "locator": "Section 6, page 4, item 2 on the second bound for one-ended graphs",
+        "path": "README.md",
+        "prior_credit": "Grimmett and Li ask about the smaller bound. Shmalo studies simple cubic graphs and gives spanning-tree estimates, then asks the present question after treating graphs with several ends.",
+        "revision": "cbcac08e2b8e842f477d143083d2687f28e9135e",
+        "sha256": "1226241a463edf59bdb82fdacd90d554f6c099a3fb08334d1acdd9fa61f91b54"
+      },
+      "state": "ready",
+      "target_digest": "648f364c35c625a2b5f7c4e0d2a4f3b09a10ecad9db17e0f0fb04197bc12448b"
     }
   }
 }
