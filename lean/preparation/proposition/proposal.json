@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "one-ended graphs",
+      "id": "universe",
+      "lean_fragment": "∀ d : ℕ, 3 ≤ d → ∀ rev : EdgeEnd d → EdgeEnd d, singleEndGraph rev →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "graphs",
+      "id": "edges",
+      "lean_fragment": "Function.Involutive rev ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "graphs",
+      "id": "loops",
+      "lean_fragment": "(∀ p, (rev p).1 ≠ p.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "graphs",
+      "id": "connected",
+      "lean_fragment": "s.Nonempty → sᶜ.Nonempty → (multigraphCut rev s).Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one-ended",
+      "id": "ends",
+      "lean_fragment": "(multigraphCut rev s).Finite → s.Finite ∨ sᶜ.Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "graphs",
+      "id": "transitive",
+      "lean_fragment": "σ (rev (v, i)).1 = (rev (σ v, τ i)).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu",
+      "id": "walks",
+      "lean_fragment": "x 0 = 0 ∧ Function.Injective x ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu",
+      "id": "counts",
+      "lean_fragment": "Nat.card {w : Fin n → Fin d // avoidingWord rev w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu",
+      "id": "growth",
+      "lean_fragment": "sInf (Set.range (fun n : ℕ => (walkCount rev (n + 1) : ℝ) ^ (1 / ((n : ℝ) + 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "other than those with $\\mu=\\sqrt{d-1}$",
+      "id": "exception",
+      "lean_fragment": "walkGrowth rev ≠ Real.sqrt ((d : ℝ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu\\ge z",
+      "id": "threshold",
+      "lean_fragment": "(1 + Real.sqrt (4 * (d : ℝ) - 7)) / 2 ≤ walkGrowth rev",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cbcac08e2b8e842f477d143083d2687f28e9135e",
+  "reading": {
+    "en": {
+      "contribution": "Pair local edge ends to encode a multigraph. Finite edge cuts are tested on arbitrary vertex subsets. Distinct choices of a parallel edge have distinct labels in the words being counted.",
+      "credit": "Shmalo gives the two thresholds and asks about the one-ended case. His paper on cubic graphs also records the infimum expression for the growth rate.",
+      "motivation": "On a graph that stays in one infinite piece after every finite edge deletion, can walk growth lie between the two benchmarks from graphs with several ends?",
+      "statement": "For every infinite connected one-ended vertex-transitive loopless multigraph of finite degree $d\\ge3$, does its connective constant satisfy $\\mu\\ne\\sqrt{d-1}\\ \\Longrightarrow\\ \\mu\\ge (1+\\sqrt{4d-7})/2$?",
+      "title": "A gap in connective constants of one-ended transitive multigraphs"
+    },
+    "zh": {
+      "contribution": "用每个顶点处的边端配对表示多重图，对任意顶点子集检验有限边割。游走用标号序列编码，选择不同的平行边会得到不同序列。",
+      "credit": "Shmalo 给出了这两个阈值并提出单端图问题。他关于三正则图的论文也写出了增长率的下确界公式。",
+      "motivation": "若任意删除有限条边后总只剩一个无限连通分支，自避游走的增长率能否落在多端图的两个基准之间？",
+      "statement": "对每个有限度数为 $d\\ge3$ 的无限、连通、单端、顶点传递且无自环的多重图，其连接常数是否满足 $\\mu\\ne\\sqrt{d-1}\\ \\Longrightarrow\\ \\mu\\ge (1+\\sqrt{4d-7})/2$？",
+      "title": "单端顶点传递多重图的连接常数是否存在间隙？"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-051931-6830-ConnectiveConstantGapForOneEndedTransitiveMultigraphs",
+  "review_scope": {
+    "boundary_cases": "The alternating double ray and the parallel-rung ladder each admit a finite cut with two infinite sides and fail the one-end condition. Disconnected pairings fail the nonempty-cut condition. A single step has exactly the degree many choices even with multiplicities. Returning immediately is forbidden even by a different parallel edge.",
+    "correspondence": {
+      "conclusion": "A word records the outgoing edge at each step. Starting at zero the recurrence forces a unique vertex sequence, and injectivity excludes every repeated vertex. Conversely each walk gives one word, with distinct parallel choices distinguished. The word subtype is finite. The target compares the growth rate with the positive threshold of Theorem 1.1 under exactly the exceptional-value exclusion.",
+      "correspondence": "Transitivity makes counts independent of the root. Splitting a walk into a prefix and suffix bounds its count by the product of the counts at the two lengths, since ignoring intersections between pieces can only increase the number. All counts are positive by shortest paths to arbitrarily distant vertices. Fekete applied to their logarithms identifies the limit of the positive length roots with their infimum, the same formula used in the cubic paper. The use of the successor index omits the undefined zeroth root and no positive length.",
+      "definitions": "A vertex has d labelled edge ends. The involution pairs each with exactly one end at a different vertex. The cut contains precisely the ends on the chosen side whose partners lie outside, one per crossing edge. Connectivity means every nontrivial cut is nonempty. A finite edge boundary cannot have two infinite sides. Removing finitely many edges from a connected graph produces only finitely many components. Hence two infinite sides would produce two infinite components. Conversely an infinite component separated from another by a finite deletion has a finite boundary and infinite complement.",
+      "hypotheses": "Every connected graph of finite degree is a countable union of finite balls, so an infinite one can be numbered by the naturals with the chosen root numbered zero. Choose arbitrary local edge labels. Conversely any allowed pairing gives such a graph. A vertex permutation and local permutations preserve all multiplicities, so the permutation lifts to an edge bijection by independently matching the edges between each unordered pair of vertices. There is no requirement that automorphisms preserve the local labels.",
+      "reviewer": "site-review-dP3vCH-Ti9_2OP-P7IT8MCX2MQ34SJEpuE-X4QDf_Ik",
+      "scope": "One end only. The multiple-end theorem supplies the numerical threshold and does not establish this case. No restriction to simple, planar, amenable or Cayley graphs.",
+      "source_statement": "Item 2 stands on the global domain fixed in the paragraph immediately before Theorem 1.1. Only item 1 raises the lower limit on degree. Item 2 refers to the threshold in the theorem and excludes a value of the growth rate, irrespective of the graph realizing it."
+    },
+    "dependencies": "Mathlib provides finite function types, involutions, permutations, cardinalities, real powers, square roots and infima. The graph and walk conditions are explicit.",
+    "domains": "Countably infinite vertices, finite degree at least three, finite words and real growth. Roots use real powers with reciprocal positive integer exponent.",
+    "nonvacuity": "The square lattice is one-ended since the exterior of a sufficiently large box is connected and untouched by any fixed finite deletion. It has degree four, no loops and translation symmetry. The east and north words alone give growth at least two, strictly above the exceptional square root of three. Replacing every edge by three parallel copies gives degree twelve and preserves the number of ends.",
+    "preparer": "site-publication-cbcac08e2b8e842f477d143083d2687f28e9135e",
+    "reviewer": "site-review-dP3vCH-Ti9_2OP-P7IT8MCX2MQ34SJEpuE-X4QDf_Ik",
+    "source_sha256": "1226241a463edf59bdb82fdacd90d554f6c099a3fb08334d1acdd9fa61f91b54",
+    "target_digest": "648f364c35c625a2b5f7c4e0d2a4f3b09a10ecad9db17e0f0fb04197bc12448b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yitzchak Shmalo"
+    ],
+    "locator": "Section 6, page 4, item 2 on the second bound for one-ended graphs",
+    "path": "README.md",
+    "prior_credit": "Grimmett and Li ask about the smaller bound. Shmalo studies simple cubic graphs and gives spanning-tree estimates, then asks the present question after treating graphs with several ends.",
+    "revision": "cbcac08e2b8e842f477d143083d2687f28e9135e",
+    "sha256": "1226241a463edf59bdb82fdacd90d554f6c099a3fb08334d1acdd9fa61f91b54"
+  },
+  "source_digest": "1226241a463edf59bdb82fdacd90d554f6c099a3fb08334d1acdd9fa61f91b54",
+  "sources": {
+    "README.md": {
+      "sha256": "1226241a463edf59bdb82fdacd90d554f6c099a3fb08334d1acdd9fa61f91b54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Logic.Equiv.Basic\n\nabbrev EdgeEnd (d : ℕ) := ℕ × Fin d\n\ndef multigraphCut {d : ℕ} (rev : EdgeEnd d → EdgeEnd d) (s : Set ℕ) : Set (EdgeEnd d) :=\n  {p | p.1 ∈ s ∧ (rev p).1 ∉ s}\n\ndef singleEndGraph {d : ℕ} (rev : EdgeEnd d → EdgeEnd d) : Prop :=\n  Function.Involutive rev ∧\n  (∀ p, (rev p).1 ≠ p.1) ∧\n  (∀ s : Set ℕ, s.Nonempty → sᶜ.Nonempty → (multigraphCut rev s).Nonempty) ∧\n  (∀ s : Set ℕ, (multigraphCut rev s).Finite → s.Finite ∨ sᶜ.Finite) ∧\n  ∀ x y : ℕ, ∃ σ : Equiv.Perm ℕ, σ x = y ∧\n    ∀ v : ℕ, ∃ τ : Equiv.Perm (Fin d), ∀ i : Fin d,\n      σ (rev (v, i)).1 = (rev (σ v, τ i)).1\n\ndef avoidingWord {d n : ℕ} (rev : EdgeEnd d → EdgeEnd d) (w : Fin n → Fin d) : Prop :=\n  ∃ x : Fin (n + 1) → ℕ, x 0 = 0 ∧ Function.Injective x ∧\n    ∀ j : Fin n, x j.succ = (rev (x j.castSucc, w j)).1\n\nnoncomputable def walkCount {d : ℕ} (rev : EdgeEnd d → EdgeEnd d) (n : ℕ) : ℕ :=\n  Nat.card {w : Fin n → Fin d // avoidingWord rev w}\n\nnoncomputable def walkGrowth {d : ℕ} (rev : EdgeEnd d → EdgeEnd d) : ℝ :=\n  sInf (Set.range (fun n : ℕ => (walkCount rev (n + 1) : ℝ) ^ (1 / ((n : ℝ) + 1))))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 ≤ d → ∀ rev : EdgeEnd d → EdgeEnd d, singleEndGraph rev →\n    walkGrowth rev ≠ Real.sqrt ((d : ℝ) - 1) →\n      (1 + Real.sqrt (4 * (d : ℝ) - 7)) / 2 ≤ walkGrowth rev\n",
+    "state": "preparing",
+    "target_digest": "648f364c35c625a2b5f7c4e0d2a4f3b09a10ecad9db17e0f0fb04197bc12448b"
+  },
+  "target_id": "proposition"
+}
